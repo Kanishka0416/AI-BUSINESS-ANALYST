@@ -55,9 +55,19 @@ if df.empty:
     st.stop()
 
 
-def ask_gemini(prompt):
+import time
+
+def ask_gemini(prompt, retries=3):
     client = genai.Client(api_key=api_key)
-    return client.models.generate_content(model=MODEL, contents=prompt).text
+    for attempt in range(retries):
+        try:
+            return client.models.generate_content(model=MODEL, contents=prompt).text
+        except Exception as e:
+            busy = "503" in str(e) or "429" in str(e) or "UNAVAILABLE" in str(e)
+            if busy and attempt < retries - 1:
+                time.sleep(3 * (attempt + 1))  # wait 3s, then 6s
+                continue
+            raise
 
 
 # ---------- KPI cards ----------
