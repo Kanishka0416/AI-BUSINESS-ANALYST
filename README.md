@@ -1,4 +1,4 @@
-# AI Business Analyst Assistant
+# 📊 AI Business Analyst Assistant
 
 Ask questions about sales data in plain English and get answers, charts and AI-written insights.
 
@@ -18,28 +18,74 @@ Ask questions about sales data in plain English and get answers, charts and AI-w
 (<img width="1317" height="650" alt="image" src="https://github.com/user-attachments/assets/28272eff-8e6c-4d0c-bcb7-ef8be45a4af9" />
 )
 
-## Features
-- Plain-English questions converted to pandas code using the Gemini API
-- The generated code is shown in the app for transparency
-- Safe code execution (blocked imports, restricted builtins)
-- Interactive dashboard with year and region filters, KPI cards and 5 charts
-- One-click AI-generated business insights
-- 25+ ready-made suggested questions
+## 🎯 Objectives
 
-## How it works
+- Let non-technical users ask questions about sales data in plain English
+- Convert each question into pandas code using the Gemini API
+- Show answers as tables, numbers or interactive Plotly charts
+- Provide a filterable dashboard with KPI cards and charts
+- Generate business insights with AI in one click
+
+---
+
+## 🛠️ Tools Used
+
+- Python and Pandas
+- Streamlit
+- Plotly
+- Google Gemini API
+- Git and GitHub
+- Streamlit Community Cloud (deployment)
+
+---
+
+## 📁 Dataset
+
+The dataset used in this project is available on Kaggle.
+
+**Dataset Link:** [https://www.kaggle.com/datasets/rohitsahoo/sales-forecasting](https://www.kaggle.com/datasets/rohitsahoo/sales-forecasting)
+
+- 9,800 orders from 2015 to 2018
+- No Profit or Quantity columns, so all analysis is based on Sales
+
+---
+
+## 🗂️ Dataset Schema
+
+| Column | Description |
+|---|---|
+| Row ID, Order ID | Row and order identifiers |
+| Order Date, Ship Date | Dates (day/month/year format) |
+| Ship Mode | Shipping method |
+| Customer ID, Customer Name, Segment | Customer details |
+| Country, City, State, Postal Code, Region | Location |
+| Product ID, Category, Sub-Category, Product Name | Product details |
+| Sales | Sales amount |
+
+---
+
+## ⚙️ How It Works
+
 1. The user asks a question in plain English.
-2. The app sends the column names, data types and a few sample rows to Gemini.
+2. The app sends column names, data types and a few sample rows to Gemini.
 3. Gemini returns pandas code.
 4. The code is checked against a blocklist and run with restricted builtins.
-5. The answer is shown as a table, number or Plotly chart.
+5. The answer is shown as a table, number or chart, and the generated code stays visible for transparency.
 
-## Tech stack
-Python, Streamlit, Pandas, Plotly, Google Gemini API
+---
 
-## Dataset
-Superstore sales data: 9,800 orders, 2015 to 2018
+## ✨ Features
 
-## Run locally
+- 25+ one-click suggested questions
+- Year and region filters
+- 4 KPI cards and 5 dashboard charts
+- AI-generated business insights
+- Auto-retry when the free Gemini API is busy
+
+---
+
+## 🚀 Run Locally
+
 1. Clone the repo
 2. `pip install -r requirements.txt`
 3. Set your key: `GEMINI_API_KEY=your-key`
